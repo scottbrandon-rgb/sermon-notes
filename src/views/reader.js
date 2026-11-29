@@ -4,6 +4,7 @@ import { refHref, refLabel, isScripture } from '../lib/ref.js';
 import { longDate, shortDate } from '../lib/time.js';
 import { exportModel, toText, fileSafe } from '../lib/export.js';
 import { loadNotes, saveNotes, storageAvailable, inAppBrowser } from '../lib/store.js';
+import { saveReturn, loadReturn, clearReturn, scrollTarget } from '../lib/return.js';
 import { esc, icon } from '../lib/html.js';
 import { seriesImageHtml, wireImageFallbacks } from '../lib/img.js';
 import { CHURCH_NAME } from '../config.js';
@@ -423,6 +424,42 @@ export function mountReader(root, sermon, { preview = false } = {}) {
     menuBtn.setAttribute('aria-expanded', String(!menu.hidden));
   }
 
+  // Some app browsers can't open a new tab, so a scripture link replaces this page.
+  // Remember the spot first, so coming back puts the reader where they were.
+  const outLinks = () => Array.from(root.querySelectorAll('a[target="_blank"]'));
+  root.addEventListener('click', (e) => {
+    const out = !preview && e.target.closest('a[target="_blank"]');
+    if (!out) return;
+    flush();
+    saveReturn(slug, { index: outLinks().indexOf(out), top: Math.round(out.getBoundingClientRect().top), y: Math.round(window.scrollY) });
+  });
+
+  let restoreTimer = null;
+  const stopRestore = () => {
+    clearTimeout(restoreTimer);
+    ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach((t) => window.removeEventListener(t, stopRestore));
+  };
+  function restorePosition() {
+    const saved = preview ? null : loadReturn(slug);
+    if (!saved) return;
+    clearReturn(slug);
+    const apply = () => {
+      const link = outLinks()[saved.index];
+      window.scrollTo(0, scrollTarget(saved, link ? link.getBoundingClientRect().top : null, window.scrollY));
+    };
+    apply();
+    // Images and fonts can still shift the layout; keep correcting until the reader touches the page.
+    ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach((t) => window.addEventListener(t, stopRestore, { passive: true }));
+    const again = () => apply();
+    const img = $('.series-img');
+    if (img && !img.complete) { img.addEventListener('load', again, { once: true }); img.addEventListener('error', again, { once: true }); }
+    window.addEventListener('load', again, { once: true });
+    restoreTimer = setTimeout(stopRestore, 3000);
+  }
+  // Page restored from the browser's memory (not reloaded): nothing to put back.
+  const onPageShow = (e) => { if (e.persisted) { clearReturn(slug); stopRestore(); } };
+  window.addEventListener('pageshow', onPageShow);
+
   root.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-action]');
     if (btn) { closeMenu(); flush(); const fn = actions[btn.dataset.action]; if (fn) fn(btn); return; }
@@ -437,6 +474,7 @@ export function mountReader(root, sermon, { preview = false } = {}) {
   if (headerImg && headerImg.complete && headerImg.naturalWidth === 0) headerImg.dispatchEvent(new Event('error'));
 
   updateProgress();
+  restorePosition();
   if (!preview) document.title = `${doc.title} · Sermon Notes`;
 
   return function cleanup() {
@@ -444,6 +482,8 @@ export function mountReader(root, sermon, { preview = false } = {}) {
     window.removeEventListener('pagehide', flush);
     document.removeEventListener('visibilitychange', onHide);
     document.removeEventListener('click', onDocClick);
+    window.removeEventListener('pageshow', onPageShow);
+    stopRestore();
     clearTimeout(toastTimer);
   };
 }
