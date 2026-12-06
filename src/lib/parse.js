@@ -14,9 +14,42 @@ function smart(s) {
   return s.replace(/'/g, '’').replace(/(^|[\s(\[—])"/g, '$1“').replace(/"/g, '”');
 }
 
-// "**bold**", "*italic*", "__blank__" -> tokens. Blanks get ids b0, b1, ...
+// Links: [text](https://example.com). Only http(s) addresses become links, and the
+// address can't contain spaces or parentheses (write a ")" as %29).
+const LINK = /\[([^\[\]]+)\]\((https?:\/\/[^\s()]+)\)/gi;
+const MARK = /\u0001(\d+)\u0001/;
+
+// Swap each link for a placeholder so its text and address are never read as
+// blanks, bold, italics, or a trailing (citation).
+function maskLinks(s) {
+  const links = [];
+  const masked = s.replace(LINK, (_, text, href) => {
+    links.push({ text, href });
+    return `\u0001${links.length - 1}\u0001`;
+  });
+  return { masked, links };
+}
+
+const unmaskToMarkdown = (s, links) =>
+  s.replace(/\u0001(\d+)\u0001/g, (_, i) => `[${links[i].text}](${links[i].href})`);
+
+// "**bold**", "*italic*", "__blank__", "[text](https://…)" -> tokens. Blanks get ids b0, b1, ...
 function tokenize(raw, blanks) {
+  const { masked, links } = maskLinks(raw);
   const out = [];
+  tokenizeMasked(masked, blanks, out);
+  if (!links.length) return out;
+  // Put the links back as their own tokens.
+  return out.flatMap((t) => {
+    if (t.type === 'blank' || !MARK.test(t.text)) return [t];
+    return t.text.split(/\u0001(\d+)\u0001/).flatMap((piece, i) => {
+      if (i % 2) return [{ type: 'link', text: smart(links[piece].text), href: links[piece].href }];
+      return piece ? [{ ...t, text: piece }] : [];
+    });
+  });
+}
+
+function tokenizeMasked(raw, blanks, out) {
   raw.split(/(\*\*[\s\S]+?\*\*)/).forEach((part) => {
     if (!part) return;
     const bold = part.length > 4 && part.startsWith('**') && part.endsWith('**');
@@ -37,7 +70,6 @@ function tokenize(raw, blanks) {
       });
     });
   });
-  return out;
 }
 
 function cleanTitle(t) {
@@ -135,8 +167,10 @@ export function parseSermon(md) {
 
     const text = t.replace(/^[-*]\s+/, '');
     const item = { type: 'line', raw: text, cite: '' };
-    const c = text.match(/^(.*\S)\s*\(([^()]+)\)\s*$/);
-    if (c) { item.raw = c[1]; item.cite = c[2].trim(); }
+    // Match the citation with links masked, so a link's own (address) is never taken for one.
+    const { masked, links } = maskLinks(text);
+    const c = masked.match(/^(.*\S)\s*\(([^()]+)\)\s*$/);
+    if (c) { item.raw = unmaskToMarkdown(c[1], links); item.cite = unmaskToMarkdown(c[2].trim(), links); }
     item.tokens = tokenize(item.raw, blanks);
     item.citeTokens = item.cite ? tokenize(item.cite, []) : []; // citations never hold blanks
     ensure().items.push(item);

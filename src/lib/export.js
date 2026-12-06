@@ -4,9 +4,14 @@ import { longDate } from './time.js';
 
 export const CHURCH_NAME = 'Harrison Faith Church';
 
+// A link has no clickable form in plain text, so show its address next to its words.
+function tokenText(t) {
+  return t.type === 'link' && t.text !== t.href ? `${t.text} (${t.href})` : t.text;
+}
+
 function plain(tokens, state) {
   return tokens
-    .map((t) => (t.type === 'blank' ? (state.status[t.id] ? t.text : '______') : t.text))
+    .map((t) => (t.type === 'blank' ? (state.status[t.id] ? t.text : '______') : tokenText(t)))
     .join('');
 }
 
@@ -30,7 +35,7 @@ export function exportModel(doc, state) {
         .filter((i) => i.type === 'line')
         .map((i) => ({
           text: plain(i.tokens, state),
-          cite: i.cite ? i.citeTokens.map((t) => t.text).join('') : ''
+          cite: i.cite ? i.citeTokens.map(tokenText).join('') : ''
         })),
       note: String((state.notes && state.notes[si]) || '').trim(),
       hasNote: sec.hasNote

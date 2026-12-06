@@ -29,6 +29,10 @@ By default a sermon goes live at **5:00 AM Central on its date**, so you can upl
 
 See the guide block at the top of the template. In short: `# 1. Label: Point with a __blank__.`, subpoints as `- `, `__word__` for blanks, `(Reference)` at the end of a line for a small citation, `> [!scripture] Romans 1:24-32` for a scripture card (a link to the passage), `{note}` at the end of a section for a note box, and a heading with no number (`# Altar`) for a "Respond" section.
 
+### Links to other websites
+
+Write a standard Markdown link anywhere in a point, subpoint, scripture passage, or reference: `[the Didache](https://example.com/didache)`. It opens in a new tab. Only `http://` and `https://` addresses become links, an address can't contain spaces or parentheses (write `)` as `%29`), and Obsidian `[[wikilinks]]` and bare addresses stay plain text. In Copy, Email, Text, and PDF the address is written out after the words.
+
 ### Showing the verses
 
 A scripture block with nothing under it is a tap-to-read link. To put the verses on the page, write the passage on the quote lines right under it:

@@ -146,3 +146,62 @@ test('export text keeps blanks until they are answered', () => {
   assert.match(done, /My notes: Call Dad/);
   assert.ok(slugify('Church and Politics') === 'church-and-politics');
 });
+
+test('links: mid-line, end of line, in citations, passages, and with blanks nearby', () => {
+  const doc = parseSermon(`---
+series: T
+title: T
+date: 2026-12-13
+---
+**Title**
+*John 1:1*
+
+# 1. Read [the Didache](https://example.com/didache) and fill __this__.
+
+> [!scripture] John 1:1
+> In the [beginning](https://example.com/b) was the __Word__.
+
+- See [the Didache](https://example.com/didache) for **bold** context.
+- Read [Eusebius](https://example.com/eusebius)
+- A claim. (Isaiah 5:20)
+- A claim. (see [Unwin](https://example.com/unwin), 1934)
+- Not links: [[Wikilink]], https://example.com/bare, [x](javascript:alert(1)), [y](ftp://x.com/a)
+- Underscores stay safe in addresses: [a](https://example.com/a__b__c)
+`);
+  const sec = doc.sections[0];
+  const links = (tokens) => tokens.filter((t) => t.type === 'link');
+
+  // heading keeps its blank and its link
+  assert.deepEqual(links(sec.tokens).map((t) => t.href), ['https://example.com/didache']);
+  assert.equal(sec.tokens.filter((t) => t.type === 'blank').length, 1);
+
+  // passage text keeps link and blank
+  const scr = sec.items.find((i) => i.type === 'scripture');
+  assert.deepEqual(links(scr.tokens).map((t) => [t.text, t.href]), [['beginning', 'https://example.com/b']]);
+  assert.ok(scr.tokens.some((t) => t.type === 'blank'));
+
+  const lines = sec.items.filter((i) => i.type === 'line');
+  // mid-line link with bold after it
+  assert.deepEqual(links(lines[0].tokens).map((t) => t.text), ['the Didache']);
+  assert.ok(lines[0].tokens.some((t) => t.type === 'em' && t.text === 'bold'));
+  // a link that ends a line is not a citation
+  assert.equal(lines[1].cite, '');
+  assert.deepEqual(links(lines[1].tokens).map((t) => t.href), ['https://example.com/eusebius']);
+  // real citations still split off
+  assert.equal(lines[2].cite, 'Isaiah 5:20');
+  // a link inside a citation
+  assert.equal(lines[3].raw, 'A claim.');
+  assert.deepEqual(links(lines[3].citeTokens).map((t) => t.href), ['https://example.com/unwin']);
+  // wikilinks, bare URLs, and non-http schemes stay text
+  assert.equal(links(lines[4].tokens).length, 0);
+  assert.match(lines[4].tokens.map((t) => t.text).join(''), /\[\[Wikilink\]\]/);
+  // double underscores inside an address are not a blank
+  assert.equal(lines[5].tokens.filter((t) => t.type === 'blank').length, 0);
+  assert.equal(links(lines[5].tokens)[0].href, 'https://example.com/a__b__c');
+  assert.equal(doc.blanks.length, 2);
+
+  // plain-text export writes the address after the words
+  const text = toText(exportModel(doc, { status: {}, notes: {} }));
+  assert.match(text, /Read the Didache \(https:\/\/example\.com\/didache\) and fill ______\./);
+  assert.match(text, /A claim\. \(see Unwin \(https:\/\/example\.com\/unwin\), 1934\)/);
+});

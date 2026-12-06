@@ -42,6 +42,13 @@ BLANKS
 EMPHASIS
 - **bold** and *italics* (use italics for book titles).
 
+LINKS
+- [words people see](https://example.com) makes a link that opens in a new tab. In Obsidian, select the words and press Cmd/Ctrl+K, or paste the address over selected words.
+- Use full web addresses that start with http:// or https://. A ")" inside an address must be written %29.
+- Links work in points, subpoints, scripture passages, and references. [[Wikilinks]] and bare addresses stay plain text.
+- A link can end a line. It will not be mistaken for a reference.
+- In Copy, Email, Text, and PDF the address is written out after the words: words (https://example.com).
+
 REFERENCES
 - Anything in parentheses at the END of a line shows as a small reference under the point:
   (Isaiah 5:20) or (J. D. Unwin, 1934) or (*After the Ball*, 1989)
