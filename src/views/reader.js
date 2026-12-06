@@ -68,10 +68,13 @@ export function mountReader(root, sermon, { preview = false } = {}) {
     return `<span class="blank-done ${st}"${tip}>${icon(st === 'correct' ? 'check' : 'undo', 12, 'currentColor', 3)}${esc(tok.text)}<span class="sr-only">${esc(sr)}</span></span>`;
   }
 
+  const linkHtml = (t) => `<a class="inline-link" href="${esc(t.href)}" target="_blank" rel="noopener">${esc(t.text)}</a>`;
+
   const seg = (tokens) =>
     tokens
       .map((t) =>
         t.type === 'blank' ? blankHtml(t)
+          : t.type === 'link' ? linkHtml(t)
           : t.type === 'em' ? `<strong>${esc(t.text)}</strong>`
           : t.type === 'it' ? `<em>${esc(t.text)}</em>`
           : `<span>${esc(t.text)}</span>`)
@@ -82,7 +85,7 @@ export function mountReader(root, sermon, { preview = false } = {}) {
     if (isScripture(it.cite)) {
       return `<a class="cite-link" href="${esc(refHref(it.cite))}" target="_blank" rel="noopener">${icon('book', 14)}<span>${esc(refLabel(it.cite))}</span></a>`;
     }
-    const parts = it.citeTokens.map((t) => (t.type === 'it' ? `<cite>${esc(t.text)}</cite>` : `<span>${esc(t.text)}</span>`)).join('');
+    const parts = it.citeTokens.map((t) => (t.type === 'link' ? linkHtml(t) : t.type === 'it' ? `<cite>${esc(t.text)}</cite>` : `<span>${esc(t.text)}</span>`)).join('');
     return `<p class="cite"><span>— </span>${parts}</p>`;
   }
 
