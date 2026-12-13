@@ -60,7 +60,7 @@ SCRIPTURE BLOCKS
   > [!scripture] Romans 1:32
   > Though they know God's righteous decree... they not only do them but give approval to those who practice them.
   Bold and italics stay. A long passage collapses behind a "Read all" button. You can underline a word in it with __ __ like any other line.
-- Build App Notes does this for you: a lowercase [!bible] in the manuscript brings only the reference, a capital [!Bible] brings the passage text too.
+- Build App Notes does this for you: a [!bible] callout in the manuscript with the passage written under it brings the verses along. With nothing under it, only the reference comes.
 
 NOTE BOXES
 - Keep the image line ending in {note} at the end of each section that should get a note box.

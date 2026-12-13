@@ -44,7 +44,7 @@ A scripture block with nothing under it is a tap-to-read link. To put the verses
 
 The card shows the text with the reference linking out, a long passage collapses behind a "Read all" button, bold and italics are kept, and `__blanks__` inside the passage work like any other. The passage is also included when someone exports their notes. The site never fetches passages. Whatever you paste is what shows.
 
-In the Obsidian manuscript, the **Build App Notes** template does this for you: a lowercase `[!bible]` brings only the reference, and a capital `[!Bible]` brings the passage text along too.
+In the Obsidian manuscript, the **Build App Notes** template does this for you: a `[!bible]` callout with the passage written under it brings the verses along, and with nothing under it brings only the reference.
 
 ## Routes
 
