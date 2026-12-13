@@ -35,7 +35,8 @@ export function exportModel(doc, state) {
         .filter((i) => i.type === 'line')
         .map((i) => ({
           text: plain(i.tokens, state),
-          cite: i.cite ? i.citeTokens.map(tokenText).join('') : ''
+          cite: i.cite ? i.citeTokens.map(tokenText).join('') : '',
+          depth: i.depth || 0
         })),
       note: String((state.notes && state.notes[si]) || '').trim(),
       hasNote: sec.hasNote
@@ -56,7 +57,7 @@ export function toText(model) {
       L.push('   ' + p.ref);
       if (p.text) L.push('   ' + p.text);
     });
-    s.lines.forEach((l) => L.push('   • ' + l.text + (l.cite ? ` (${l.cite})` : '')));
+    s.lines.forEach((l) => L.push((l.depth ? '      – ' : '   • ') + l.text + (l.cite ? ` (${l.cite})` : '')));
     if (s.note) L.push('   My notes: ' + s.note);
     L.push('');
   });

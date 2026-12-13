@@ -98,10 +98,14 @@ export function buildPdf(model, image, logo) {
     s.lines.forEach((l) => {
       ensure(22);
       const startLine = y;
+      const ind = l.depth ? 20 : 0; // a nested line sits one step in, with a hollow marker
       pdf.setFillColor(...NAVY);
-      pdf.rect(M + 3, startLine + 6.2, 4, 4, 'F');
-      write(l.text, { x: M + 18, width: W - 2 * M - 18, size: 11.5, font: 'times' });
-      if (l.cite) write('— ' + l.cite, { x: M + 18, width: W - 2 * M - 18, size: 9.5, font: 'helvetica', color: MUTED, lead: 1.4 });
+      pdf.setDrawColor(...NAVY);
+      pdf.setLineWidth(0.75);
+      if (l.depth) pdf.rect(M + 3 + ind, startLine + 6.2, 4, 4, 'S');
+      else pdf.rect(M + 3, startLine + 6.2, 4, 4, 'F');
+      write(l.text, { x: M + 18 + ind, width: W - 2 * M - 18 - ind, size: 11.5, font: 'times' });
+      if (l.cite) write('— ' + l.cite, { x: M + 18 + ind, width: W - 2 * M - 18 - ind, size: 9.5, font: 'helvetica', color: MUTED, lead: 1.4 });
       y += 5;
     });
 

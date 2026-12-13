@@ -134,7 +134,7 @@ export function parseSermon(md) {
       }
       finishScr(); // a blank line, a divider, or any other line ends the passage
     }
-    if (!t || /^-{3,}$/.test(t)) return;
+    if (!t || /^-{2,}$/.test(t)) return; // blank lines and dividers (a lone "--" too)
     let m;
 
     if (!doc.sections.length && !doc.title && (m = t.match(/^\*\*(.+)\*\*$/))) { doc.title = m[1]; return; }
@@ -165,8 +165,11 @@ export function parseSermon(md) {
     }
     if (/^>/.test(t)) return;
 
-    const text = t.replace(/^[-*]\s+/, '');
-    const item = { type: 'line', raw: text, cite: '' };
+    // "-- text" at the very start of a line is a nested line: shown indented under the line above.
+    // (Indentation is trimmed first, so only the "--" itself counts. A "--" mid-sentence is plain text.)
+    const nested = /^--\s+\S/.test(t);
+    const text = t.replace(/^(?:--|[-*])\s+/, '');
+    const item = { type: 'line', raw: text, cite: '', depth: nested ? 1 : 0 };
     // Match the citation with links masked, so a link's own (address) is never taken for one.
     const { masked, links } = maskLinks(text);
     const c = masked.match(/^(.*\S)\s*\(([^()]+)\)\s*$/);

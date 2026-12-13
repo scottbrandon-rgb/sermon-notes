@@ -148,6 +148,9 @@ ul.items { list-style: none; margin: 0; padding: 0; display: flex; flex-directio
 ul.items > li { display: flex; gap: 12px; align-items: flex-start; }
 ul.items > li.scripture { display: block; }
 .diamond { flex: none; width: 7px; height: 7px; margin-top: 13px; border-radius: 1px; background: var(--accent); transform: rotate(45deg); }
+/* a "-- " line: one step in under the line above, with a hollow marker */
+ul.items > li.nested { margin-left: 24px; }
+.nested .diamond { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent); }
 .line { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .line p { margin: 0; font-family: var(--serif); font-size: 19px; line-height: 1.75; }
 .line p strong { font-weight: 700; }

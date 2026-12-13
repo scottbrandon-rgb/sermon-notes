@@ -34,6 +34,7 @@ RESPONSE SECTIONS
 SUBPOINTS
 - Start each line with "- ".
 - The "---" dividers and blank lines are optional. The site ignores them.
+- Start a line with "-- " (two hyphens and a space) to nest it under the line above. It shows one step in, with a hollow marker. The dashes only count at the very start of the line, so "Wait -- what?" is fine. One level only. Spaces or tabs before a line are ignored, so indenting alone never nests.
 
 BLANKS
 - __word__ makes a fill-in-the-blank. More than one per line is fine.

@@ -107,7 +107,7 @@ export function mountReader(root, sermon, { preview = false } = {}) {
         <span class="ref">${icon('book', 18)}<span>${esc(refLabel(it.ref))}</span></span>
         <span class="go"><span>Read it</span>${icon('out', 16)}</span></a></li>`;
     }
-    return `<li><span class="diamond" aria-hidden="true"></span><div class="line"><p>${seg(it.tokens)}</p>${citeHtml(it)}</div></li>`;
+    return `<li${it.depth ? ' class="nested"' : ''}><span class="diamond" aria-hidden="true"></span><div class="line"><p>${seg(it.tokens)}</p>${citeHtml(it)}</div></li>`;
   }
 
   function sectionHtml(sec, si) {
