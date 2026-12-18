@@ -12,10 +12,10 @@ import {
   overview, getMarkdown, saveSermon, deleteSermon, saveSeriesImage, createSeries, deleteSeries, isLive
 } from './lib/data.mjs';
 import { json, requireAdmin } from './lib/http.mjs';
-import { slugify } from '../../src/lib/parse.js';
+import { slugify } from '../src/lib/parse.js';
 
 const MAX_MARKDOWN = 300 * 1024;
-const MAX_IMAGE = 3 * 1024 * 1024;
+const MAX_IMAGE = 1.8 * 1024 * 1024; // a D1 row holds 2 MB
 
 const withStatus = ({ source, ...e }) => ({ ...e, source, status: isLive(e) ? 'live' : 'scheduled' });
 
@@ -85,7 +85,7 @@ export default async (req) => {
         return json({ error: 'invalid', errors: ['Create the series first, then add its image.'] }, 404);
       }
       const bytes = Buffer.from(m[2], 'base64');
-      if (bytes.length > MAX_IMAGE) return json({ error: 'invalid', errors: ['That image is too large (3 MB limit).'] }, 400);
+      if (bytes.length > MAX_IMAGE) return json({ error: 'invalid', errors: ['That image is too large (1.8 MB limit).'] }, 400);
       await saveSeriesImage(slug, bytes, m[1]);
       return json({ ok: true, seriesSlug: slug });
     }
@@ -96,5 +96,3 @@ export default async (req) => {
     return json({ error: 'server', message: 'Something went wrong saving that. Try again.' }, 500);
   }
 };
-
-export const config = { path: '/api/admin/*' };

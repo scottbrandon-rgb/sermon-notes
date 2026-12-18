@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "seed": "node scripts/build-seed.mjs",
-    "dev": "npm run seed && npx netlify-cli dev",
+    "dev": "npm run build && wrangler dev",
     "dev:vite": "vite",
     "build": "npm run seed && vite build",
     "preview": "vite preview",
@@ -16,10 +16,10 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@netlify/blobs": "^11.1.9",
     "jspdf": "^4.2.1"
   },
   "devDependencies": {
-    "vite": "^8.3.8"
+    "vite": "^8.3.8",
+    "wrangler": "^4.176.0"
   }
 }

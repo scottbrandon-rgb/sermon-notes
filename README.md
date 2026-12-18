@@ -8,7 +8,7 @@ Fill-in-the-blank sermon notes for Harrison Faith Church. People follow along on
 - **Scripture** links go to [ref.ly](https://ref.ly) (Logos/Biblia). A scripture block can also carry its passage text, so the verses show on the page (see below).
 - **You publish** by uploading a Markdown file at `/admin`.
 
-**Live site:** https://notes.harrisonfaith.church (also https://hfc-sermon-notes.netlify.app; Netlify team Harrison Faith Church; deploys automatically from `main`).
+**Live site:** https://notes.harrisonfaith.church (Cloudflare Worker `hfc-sermon-notes`; pushing to `main` publishes).
 
 ## Starting a new series
 
@@ -65,16 +65,17 @@ In the Obsidian manuscript, the **Build App Notes** template does this for you: 
 ## How it's built
 
 - Static front end: Vite, plain JavaScript, no framework. PDF code (`jspdf`) loads only when someone taps PDF.
-- Netlify Functions in `netlify/functions`: `sermons` and `series` (public reads), `admin` (password-protected publishing), `series-image`.
-- Sermons, series records, and series images published in `/admin` are stored in **Netlify Blobs**. Sermons in `content/sermons/*.md` ship with the site and are bundled at build time (`scripts/build-seed.mjs`). A published sermon overrides a bundled one with the same date.
+- Server code in `server/`, run by `cloudflare/worker.js`: `sermons` and `series` (public reads), `admin` (password-protected publishing), `series-image`.
+- Sermons, series records, and series images published in `/admin` are stored in **Cloudflare D1**. Sermons in `content/sermons/*.md` ship with the site and are bundled at build time (`scripts/build-seed.mjs`). A published sermon overrides a bundled one with the same date.
 - Notes parsing lives in `src/lib/parse.js` and is shared by the page, the admin preview, and the functions.
 
 ## Setup
 
 ```bash
 npm install
-cp .env.example .env     # then set ADMIN_PASSWORD
-npm run dev              # http://localhost:8888 (Netlify dev: site + functions)
+cp .env.example .dev.vars # then set ADMIN_PASSWORD
+npx wrangler d1 execute hfc-sermon-notes --local --file cloudflare/schema.sql
+npm run dev              # http://localhost:8787
 npm test                 # parser, ref.ly links, go-live time, export text
 ```
 

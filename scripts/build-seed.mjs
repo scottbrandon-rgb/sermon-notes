@@ -1,6 +1,6 @@
-// Bundles content/sermons/*.md into netlify/functions/lib/seed.mjs so the site
+// Bundles content/sermons/*.md into server/lib/seed.mjs so the site
 // ships with real sermons and the functions need no filesystem access at runtime.
-// Sermons published through /admin are stored separately (Netlify Blobs) and
+// Sermons published through /admin are stored separately (D1) and
 // override a seed with the same date.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -10,7 +10,7 @@ import { defaultGoLive } from '../src/lib/time.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'content', 'sermons');
-const out = join(root, 'netlify', 'functions', 'lib', 'seed.mjs');
+const out = join(root, 'server', 'lib', 'seed.mjs');
 
 const seeds = [];
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {

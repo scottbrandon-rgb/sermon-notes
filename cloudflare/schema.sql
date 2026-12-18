@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS blobs (store TEXT NOT NULL, key TEXT NOT NULL, value BLOB NOT NULL, metadata TEXT, PRIMARY KEY (store, key));

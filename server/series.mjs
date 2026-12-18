@@ -30,5 +30,3 @@ export default async (req) => {
     current: current ? current.slug : null
   }, 200, REVALIDATE);
 };
-
-export const config = { path: ['/api/series', '/api/series/*'] };

@@ -1,12 +1,12 @@
 // Sermon storage. Two sources, merged by date:
 //   1. seed.mjs  - sermons committed in content/sermons (bundled at build time)
-//   2. Netlify Blobs - sermons published through /admin (these win on the same date)
-// Series records (name + created date) and series header images live in Blobs too.
-import { getStore } from '@netlify/blobs';
+//   2. D1 - sermons published through /admin (these win on the same date)
+// Series records (name + created date) and series header images live in D1 too.
+import { getStore } from '../../cloudflare/blobs-d1.js';
 import seed from './seed.mjs';
-import { parseSermon, validateSermon, sermonMeta, slugify, withSeries } from '../../../src/lib/parse.js';
-import { defaultGoLive, parseCentralLocal } from '../../../src/lib/time.js';
-import { summarizeSeries } from '../../../src/lib/series.js';
+import { parseSermon, validateSermon, sermonMeta, slugify, withSeries } from '../../src/lib/parse.js';
+import { defaultGoLive, parseCentralLocal } from '../../src/lib/time.js';
+import { summarizeSeries } from '../../src/lib/series.js';
 
 const store = () => getStore({ name: 'sermons', consistency: 'strong' });
 const images = () => getStore({ name: 'series-images', consistency: 'strong' });

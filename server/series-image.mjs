@@ -12,5 +12,3 @@ export default async (req) => {
     headers: { 'Content-Type': img.contentType, 'Cache-Control': 'public, max-age=300' }
   });
 };
-
-export const config = { path: '/api/series-image/*' };

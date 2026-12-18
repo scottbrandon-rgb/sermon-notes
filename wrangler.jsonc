@@ -1,0 +1,11 @@
+{
+  "name": "hfc-sermon-notes",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "dist", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "hfc-sermon-notes", "database_id": "eaf17511-692d-4d2b-8f96-beb5ec7859ac" }],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}

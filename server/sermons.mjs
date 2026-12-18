@@ -4,7 +4,7 @@
 //   GET /api/sermons/:slug    -> one sermon, with its markdown and prev/next in its series
 import { overview, getMarkdown } from './lib/data.mjs';
 import { json, REVALIDATE } from './lib/http.mjs';
-import { neighbors } from '../../src/lib/series.js';
+import { neighbors } from '../src/lib/series.js';
 
 const pub = ({ source, ...entry }) => entry; // eslint-disable-line no-unused-vars
 
@@ -33,5 +33,3 @@ export default async (req) => {
     nav: neighbors(live, entry.slug)
   }, 200, REVALIDATE);
 };
-
-export const config = { path: ['/api/sermons', '/api/sermons/*'] };
