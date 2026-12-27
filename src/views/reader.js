@@ -116,7 +116,7 @@ export function mountReader(root, sermon, { preview = false } = {}) {
       ? `<p class="kicker"><span class="num" aria-hidden="true">${esc(sec.n)}</span><span>${esc(sec.kicker || 'Point ' + sec.n)}</span></p>`
       : sec.isSub
         ? `<p class="kicker"><span class="num" aria-hidden="true">${icon('quote', 16)}</span></p>`
-        : '<p class="eyebrow">Respond</p>';
+        : `<p class="eyebrow respond">${icon('heart', 24, 'var(--muted)')}<span>Respond</span></p>`;
     const note = sec.hasNote
       ? `<div class="note"><label class="label" for="note-${si + 1}">${icon('pencil', 18, 'var(--muted)')}<span>${sec.isPoint ? 'My notes · Point ' + esc(sec.n) : 'My response'}</span></label>
           <textarea id="note-${si + 1}" data-note="${si}" rows="4" placeholder="${sec.isPoint ? 'What stood out? A question, a prayer, a next step…' : 'Write your answer to God here…'}">${esc(state.notes[si] || '')}</textarea></div>`

@@ -140,6 +140,7 @@ h1.title {
   display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: none;
   border-radius: 999px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700;
 }
+.respond { display: flex; align-items: center; gap: 10px; }
 h2.point { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 700; line-height: 1.5; text-wrap: balance; }
 h2.point strong { font-weight: 800; }
 
