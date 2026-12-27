@@ -79,7 +79,7 @@ date: 2026-12-06
   assert.equal(doc.sections[0].items.length, 1);
 });
 
-test('level 3 headings: Respond look, no note box, never a point', () => {
+test('level 3 headings: no note box, never a point', () => {
   const doc = parseSermon(`---
 series: S
 title: T

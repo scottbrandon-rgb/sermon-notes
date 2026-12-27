@@ -83,7 +83,16 @@ export function buildPdf(model, image, logo) {
         pdf.text(pdfSafe(s.kicker).toUpperCase(), M + 26, y + 12);
       }
       y += 26;
-    } else if (!s.isSub) {
+    } else if (s.isSub) {
+      // The point's navy circle, with a quote mark where the number would be
+      pdf.setFillColor(...NAVY);
+      pdf.circle(M + 9, y + 9, 9, 'F');
+      pdf.setFont('times', 'bold');
+      pdf.setFontSize(18);
+      pdf.setTextColor(255, 255, 255);
+      pdf.text('\u201c', M + 9, y + 16.5, { align: 'center' });
+      y += 26;
+    } else {
       write('RESPOND', { size: 8.5, font: 'helvetica', style: 'bold', color: MUTED, lead: 1.3 });
       y += 4;
     }
