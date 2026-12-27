@@ -84,13 +84,12 @@ export function buildPdf(model, image, logo) {
       }
       y += 26;
     } else if (s.isSub) {
-      // The point's navy circle, with a quote mark where the number would be
+      // The point's navy circle, with a small diamond where the number would be
       pdf.setFillColor(...NAVY);
       pdf.circle(M + 9, y + 9, 9, 'F');
-      pdf.setFont('times', 'bold');
-      pdf.setFontSize(18);
-      pdf.setTextColor(255, 255, 255);
-      pdf.text('\u201c', M + 9, y + 16.5, { align: 'center' });
+      pdf.setFillColor(255, 255, 255);
+      pdf.triangle(M + 5, y + 9, M + 9, y + 5, M + 13, y + 9, 'F');
+      pdf.triangle(M + 5, y + 9, M + 9, y + 13, M + 13, y + 9, 'F');
       y += 26;
     } else {
       write('RESPOND', { size: 8.5, font: 'helvetica', style: 'bold', color: MUTED, lead: 1.3 });

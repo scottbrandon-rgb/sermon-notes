@@ -27,7 +27,7 @@ By default a sermon goes live at **5:00 AM Central on its date**, so you can upl
 
 ### The file format
 
-See the guide block at the top of the template. In short: `# 1. Label: Point with a __blank__.`, subpoints as `- `, `__word__` for blanks, `(Reference)` at the end of a line for a small citation, `> [!scripture] Romans 1:24-32` for a scripture card (a link to the passage), `{note}` at the end of a section for a note box, and a heading with no number (`# Altar`) for a "Respond" section. A level 3 heading (`### Heading`) shows a quote mark in the point's circle above the heading, with no label or note box.
+See the guide block at the top of the template. In short: `# 1. Label: Point with a __blank__.`, subpoints as `- `, `__word__` for blanks, `(Reference)` at the end of a line for a small citation, `> [!scripture] Romans 1:24-32` for a scripture card (a link to the passage), `{note}` at the end of a section for a note box, and a heading with no number (`# Altar`) for a "Respond" section. A level 3 heading (`### Heading`) shows a small diamond in the point's circle above the heading, with no label or note box.
 
 ### Nested lines
 

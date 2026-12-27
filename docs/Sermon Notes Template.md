@@ -32,7 +32,7 @@ RESPONSE SECTIONS
 - A heading with no number ("# Altar") becomes a "Respond" section with a "My response" box.
 
 LEVEL 3 HEADINGS
-- "### Heading" shows a quote mark in a dark circle (where a main point shows its number) above the heading, with no label and no note box.
+- "### Heading" shows a small diamond in a dark circle (where a main point shows its number) above the heading, with no label and no note box.
 - A {note} line under a "###" heading is ignored. If a point has a "###" heading inside it, put the point's {note} line above the "###".
 - A number in it ("### 1. Heading") is just part of the heading. It does not make a main point.
 

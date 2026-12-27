@@ -145,7 +145,7 @@ export function parseSermon(md) {
 
     if ((m = t.match(/^(#{1,3})\s+(.*)$/))) {
       const h = m[2];
-      // "### Heading" shows a quote mark in the point circle, with no label or note box.
+      // "### Heading" shows a diamond in the point circle, with no label or note box.
       // It is never a numbered point, so a number in it stays part of the heading.
       const isSub = m[1].length === 3;
       const num = isSub ? null : h.match(/^(\d+)\.\s+(.*)$/);
