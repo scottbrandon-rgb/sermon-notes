@@ -31,6 +31,11 @@ MAIN POINTS
 RESPONSE SECTIONS
 - A heading with no number ("# Altar") becomes a "Respond" section with a "My response" box.
 
+LEVEL 3 HEADINGS
+- "### Heading" gets the same look as a "Respond" section, without the word "Respond" and without a note box.
+- A {note} line under a "###" heading is ignored. If a point has a "###" heading inside it, put the point's {note} line above the "###".
+- A number in it ("### 1. Heading") is just part of the heading. It does not make a main point.
+
 SUBPOINTS
 - Start each line with "- ".
 - The "---" dividers and blank lines are optional. The site ignores them.

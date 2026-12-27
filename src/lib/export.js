@@ -25,6 +25,7 @@ export function exportModel(doc, state) {
     church: CHURCH_NAME,
     sections: doc.sections.map((sec, si) => ({
       isPoint: sec.isPoint,
+      isSub: sec.isSub,
       n: sec.n,
       kicker: sec.kicker,
       heading: plain(sec.tokens, state),

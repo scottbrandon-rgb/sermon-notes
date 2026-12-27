@@ -104,7 +104,7 @@ export function parseSermon(md) {
   let cur = null;
   const ensure = () => {
     if (!cur) {
-      cur = { n: '', raw: '', isPoint: false, kicker: '', items: [], hasNote: false, tokens: [] };
+      cur = { n: '', raw: '', isPoint: false, isSub: false, kicker: '', items: [], hasNote: false, tokens: [] };
       doc.sections.push(cur);
     }
     return cur;
@@ -123,7 +123,7 @@ export function parseSermon(md) {
   body.split('\n').forEach((line) => {
     let t = line.trim();
     if (t.includes('{note}')) {
-      if (cur) cur.hasNote = true;
+      if (cur && !cur.isSub) cur.hasNote = true;
       t = t.replace(/<img[^>]*>/g, '').replace('{note}', '').trim();
     }
     if (scr) {
@@ -143,10 +143,13 @@ export function parseSermon(md) {
       return;
     }
 
-    if ((m = t.match(/^#{1,3}\s+(.*)$/))) {
-      const h = m[1];
-      const num = h.match(/^(\d+)\.\s+(.*)$/);
-      cur = { n: num ? num[1] : '', raw: num ? num[2] : h, isPoint: !!num, kicker: '', items: [], hasNote: false };
+    if ((m = t.match(/^(#{1,3})\s+(.*)$/))) {
+      const h = m[2];
+      // "### Heading" looks like a Respond section, without the word "Respond" or a note box.
+      // It is never a numbered point, so a number in it stays part of the heading.
+      const isSub = m[1].length === 3;
+      const num = isSub ? null : h.match(/^(\d+)\.\s+(.*)$/);
+      cur = { n: num ? num[1] : '', raw: num ? num[2] : h, isPoint: !!num, isSub, kicker: '', items: [], hasNote: false };
       if (num) {
         // Optional label before the heading: "Language: ..." or "Why should we care? ..."
         const k = cur.raw.match(/^([^_*?:]{2,40}?)([?:])\s+(.+)$/);

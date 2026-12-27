@@ -83,7 +83,7 @@ export function buildPdf(model, image, logo) {
         pdf.text(pdfSafe(s.kicker).toUpperCase(), M + 26, y + 12);
       }
       y += 26;
-    } else {
+    } else if (!s.isSub) {
       write('RESPOND', { size: 8.5, font: 'helvetica', style: 'bold', color: MUTED, lead: 1.3 });
       y += 4;
     }

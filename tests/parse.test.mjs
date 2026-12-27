@@ -79,6 +79,35 @@ date: 2026-12-06
   assert.equal(doc.sections[0].items.length, 1);
 });
 
+test('level 3 headings: Respond look, no note box, never a point', () => {
+  const doc = parseSermon(`---
+series: S
+title: T
+date: 2026-12-06
+---
+**T**
+*John 3:16*
+
+# 1. Point __x__
+- line
+{note}
+
+### 2. A __sub__ heading
+- under it
+<img src="https://example.com/x.png" alt="x" />{note}
+
+# Altar
+{note}
+`);
+  const [point, sub, altar] = doc.sections;
+  assert.deepEqual([point.isPoint, point.isSub, point.hasNote], [true, false, true]);
+  assert.deepEqual([sub.isPoint, sub.isSub, sub.hasNote], [false, true, false]);
+  assert.equal(sub.raw, '2. A __sub__ heading');
+  assert.equal(sub.items.length, 1); // the {note} line leaves nothing behind
+  assert.deepEqual([altar.isPoint, altar.isSub, altar.hasNote], [false, false, true]);
+  assert.equal(exportModel(doc, { status: {}, notes: {} }).sections[1].isSub, true);
+});
+
 test('scripture block places a card', () => {
   const doc = parseSermon(`---
 series: S
